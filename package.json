@@ -1,12 +1,21 @@
 {
   "name": "wszm",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "WSZM — Urban Safety & Navigation Suite",
+  "main": "scripts/server.js",
   "scripts": {
+    "build": "node scripts/build.js",
+    "deploy": "npm run build && wrangler deploy",
     "start": "node scripts/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": [
+    "safety",
+    "navigation",
+    "bengaluru",
+    "wszm"
+  ],
+  "author": "",
+  "license": "ISC",
   "type": "commonjs"
 }

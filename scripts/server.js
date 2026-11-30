@@ -13,12 +13,17 @@ const MIME = {
   '.csv': 'text/csv; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
-  '.svg': 'image/svg+xml'
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.pdf': 'application/pdf',
 };
 
 const server = http.createServer((req, res) => {
   const rawUrl = (req.url || '/').split('?')[0];
-  const relPath = rawUrl === '/' ? 'bangalore_map.html' : decodeURIComponent(rawUrl).replace(/^\/+/, '');
+  let relPath = decodeURIComponent(rawUrl).replace(/^\/+/, '');
+  if (!relPath || relPath === '/') {
+    relPath = fs.existsSync(path.join(ROOT, 'index.html')) ? 'index.html' : 'bangalore_map.html';
+  }
   const fullPath = path.resolve(ROOT, relPath);
 
   if (!fullPath.startsWith(ROOT)) {
@@ -40,6 +45,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Bengaluru Map app running at http://localhost:${PORT}/bangalore_map.html`);
+  console.log(`WSZM app running at http://localhost:${PORT}/`);
 });
-
